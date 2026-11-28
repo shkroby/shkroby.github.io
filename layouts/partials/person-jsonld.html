@@ -1,0 +1,37 @@
+{{- /*
+  Structured data (schema.org Person) for search engines, home page only.
+  Not visible on the page. Built from the params in hugo.yaml, so it stays
+  in sync with what the page shows.
+*/ -}}
+{{- $p := site.Params }}
+{{- $person := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "name" site.Title
+  "url" site.Home.Permalink
+  "description" $p.description
+  "jobTitle" "PhD student in mathematics"
+}}
+{{- with $p.altName }}{{ $person = merge $person (dict "alternateName" .) }}{{ end }}
+{{- with $p.address }}
+  {{- if ge (len .) 2 }}
+    {{- $person = merge $person (dict "affiliation" (dict
+      "@type" "Organization"
+      "name" (index . 0)
+      "parentOrganization" (dict "@type" "CollegeOrUniversity" "name" (index . 1))
+    )) }}
+  {{- end }}
+{{- end }}
+{{- with $p.education }}
+  {{- $schools := slice }}
+  {{- range . }}{{ $schools = $schools | append (dict "@type" "CollegeOrUniversity" "name" .school) }}{{ end }}
+  {{- $person = merge $person (dict "alumniOf" $schools) }}
+{{- end }}
+{{- with $p.interests }}
+  {{- $topics := slice }}
+  {{- range . }}{{ $topics = $topics | append .title }}{{ end }}
+  {{- $person = merge $person (dict "knowsAbout" $topics) }}
+{{- end }}
+{{- with $p.portraits }}{{ $person = merge $person (dict "image" ((index . 0).src | absURL)) }}{{ end }}
+{{- with $p.sameAs }}{{ $person = merge $person (dict "sameAs" .) }}{{ end }}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>

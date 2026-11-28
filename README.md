@@ -18,6 +18,8 @@ publishes the site through GitHub Actions (`.github/workflows/hugo.yml`).
 | CV | replace `static/cv.pdf` |
 | Profile photos (one is picked at random per visit) | `static/images/`, listed in `hugo.yaml` under `portraits` |
 | Colors and layout | `assets/css/main.css` (blog: `assets/css/tufte.css`) |
+| Profiles search engines link to you (Scholar, ORCID, ...) | `hugo.yaml` under `sameAs` |
+| Google Search Console verification code | `hugo.yaml`, `googleSiteVerification` |
 
 ## Writing a blog post
 

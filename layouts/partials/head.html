@@ -14,6 +14,12 @@
 <meta property="og:url" content="{{ .Permalink }}">
 <meta name="theme-color" content="#fdf6ee">
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+{{- with site.Params.googleSiteVerification }}
+<meta name="google-site-verification" content="{{ . }}">
+{{- end }}
+{{- if .IsHome }}
+  {{- partial "person-jsonld.html" . }}
+{{- end }}
 {{- $css := resources.Get "css/main.css" }}
 {{- $isBlog := eq .Section "blog" }}
 {{- if or $isBlog (eq .Section "shelf") }}

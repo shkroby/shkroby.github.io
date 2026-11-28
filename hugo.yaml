@@ -19,6 +19,18 @@ params:
   cv: cv.pdf              # file lives in static/cv.pdf
   github: https://github.com/jshkrob
 
+  # Your profiles elsewhere. Search engines read this list (it is not shown
+  # on the page) to connect your name to this site. Add Google Scholar,
+  # ORCID, LinkedIn, etc. as you set them up.
+  sameAs:
+    - https://github.com/jshkrob
+    - https://github.com/shkroby
+    - https://substack.com/@shkroberisms
+
+  # Google Search Console verification. Choose the "HTML tag" method and
+  # paste only the content="..." value here, e.g. "abc123XYZ".
+  googleSiteVerification: ""
+
   # One of these is chosen uniformly at random (probability 1/3 each)
   # every time the home page loads. Add or remove entries freely.
   portraits:
