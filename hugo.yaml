@@ -27,9 +27,11 @@ params:
     - https://github.com/shkroby
     - https://substack.com/@shkroberisms
 
-  # Google Search Console verification. Choose the "HTML tag" method and
-  # paste only the content="..." value here, e.g. "abc123XYZ".
-  googleSiteVerification: ""
+  # Google Search Console verification ("HTML tag" method): only the
+  # content="..." value goes here. The "HTML file" method's file is also
+  # in static/ (google2cb820e80a85fceb.html). Keep both, or Google may
+  # un-verify the site.
+  googleSiteVerification: "o-bXxtDoMxOXaQfpA_j2tvN2oeg2AGceCmAYRYTpBHQ"
 
   # One of these is chosen uniformly at random (probability 1/3 each)
   # every time the home page loads. Add or remove entries freely.
