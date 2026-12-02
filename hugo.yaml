@@ -20,9 +20,10 @@ params:
   github: https://github.com/jshkrob
 
   # Your profiles elsewhere. Search engines read this list (it is not shown
-  # on the page) to connect your name to this site. Add Google Scholar,
-  # ORCID, LinkedIn, etc. as you set them up.
+  # on the page) to connect your name to this site. Add ORCID, LinkedIn,
+  # etc. as you set them up.
   sameAs:
+    - https://scholar.google.com/citations?user=XmaU3lwAAAAJ
     - https://github.com/jshkrob
     - https://github.com/shkroby
     - https://substack.com/@shkroberisms
