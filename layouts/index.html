@@ -8,6 +8,7 @@
     <div class="intro">{{ .Content }}</div>
     <p class="hero-links">
       {{- with site.Params.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end -}}
+      {{- with site.Params.scholar }}<a href="{{ . }}">Google Scholar<span class="ext" aria-hidden="true">↗</span></a>{{ end -}}
       {{- with site.Params.github }}<a href="{{ . }}">GitHub<span class="ext" aria-hidden="true">↗</span></a>{{ end -}}
     </p>
   </div>
